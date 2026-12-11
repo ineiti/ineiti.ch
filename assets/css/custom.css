@@ -1,0 +1,8 @@
+/* Overrides the theme's empty custom.css */
+
+/* Center images in posts and pages */
+.post img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
