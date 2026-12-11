@@ -103,3 +103,8 @@ pluralizelisttitles = false   # removes the automatically appended "s" on sideba
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+    # Keep $$ ... $$ blocks untouched so the theme's KaTeX can render them
+    [markup.goldmark.extensions.passthrough]
+      enable = true
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block = [['$$', '$$']]
