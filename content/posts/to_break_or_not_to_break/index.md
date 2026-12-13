@@ -50,7 +50,7 @@ I'll present two mathematical notions which are important for this discussion: *
 
 <img src="./complexity-classes.png" width="398" alt="Complexity classes: P inside NP and BQP, NP-complete inside NP, all inside PSPACE; factorisation in BQP via Shor; lattices uncertain">
 
-Very roughly, one can say that problems in *P* are to be avoided for cryptography, as they're easy to solve. Problems in *NP* are preferable. If possible, bounded-error quantum polynomial time (BQP) should be avoided, because problems in this complexity class give an advantage to a quantum computer. The sweet spot is a problem in NP but outside BQP. Surprisingly, NP-hard problems are not used: they are only hard in the worst case, while cryptography needs every randomly chosen key to be hard.
+Very roughly, one can say that problems in *P* are to be avoided for cryptography, as they're easy to solve. Problems in *NP* are preferable. If possible, bounded-error quantum polynomial time (BQP) should be avoided, because problems in this complexity class give an advantage to a quantum computer. The sweet spot is a problem in NP but outside BQP. 
 
 Another important measure of an algorithm is the *Growth-rate term*:
 
