@@ -27,6 +27,10 @@
       "update-draft": [
         "git pull",
         "hugo -D -d public.draft -b https://draft.ineiti.ch"
+      ],
+      "rsync": [
+        "hugo",
+        "rsync -Paivz public/ elco:static-web/sites/ineiti.ch/www"
       ]
     }
   }
