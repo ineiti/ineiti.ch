@@ -170,6 +170,14 @@ The second announcement is mostly a rumour about a classical attack on 256-bit e
 
 So, if this rumour turns out to be true, for 1 million USD of compute, you would start in 2059 and find the *private key* of a P-256 *public key* in 2062.
 
+### Addendum: Elliptic Curves in L[1/2] Time
+
+On 16 December 2026, Kaiyi Zhang published a preprint [\[29\]](https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026) claiming a classical algorithm that solves the elliptic-curve discrete logarithm in *sub-exponential* time, L[1/2, √12] - the same kind of growth rate as breaking RSA. For now this is a published rumour: the author writes that the preprint is primarily AI-generated (OpenAI Codex), that "no part has been both checked and understood by a human", that there is no working implementation of the full algorithm, and that the time bound doesn't "predict a practical crossover". So nothing has been shown to work in any way. But if it did, what would it mean for cracking keys? Much less than the title suggests: taking the formula at face value, the attack would need about 2<sup>151</sup> operations for P-256, which is slower than the classical Pollard rho (2<sup>128</sup>) and much slower than the rumoured ∛n attack (2<sup>85</sup>). For P-384 it is on par with Pollard rho, and only for bigger curves like P-521 would it be faster than the best known attack - while still being slower than the rumoured one:
+
+![Work: Pollard rho √n; rumoured attack ∛n \[7\]; preprint L\[1/2, √12\] \[29\] with the o(1) term ignored and every step counted as one curve operation. Assumes $1M of GPUs at 4·10^12 curve operations/s in 2026 \[14\]](./elliptic-curves-l-half.png)
+
+*Work: Pollard rho √n; rumoured attack ∛n [\[7\]](https://postquantum.com/security-pqc/256-bit-elliptic-curves-broken/); preprint L[1/2, √12] [\[29\]](https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026) with the o(1) term ignored and every step counted as one curve operation. Assumes \\$1M of GPUs at 4·10<sup>12</sup> curve operations/s in 2026 [\[14\]](https://github.com/hevnsnt/collider). Colours show the attack; line styles show the curve: plain P-256, dotted P-384, dashed P-521*
+
 ## Encrypting Data
 
 So you have decided that your data is REALLY important and needs to stay safe for more than 10 years. This can be, for example, voting data, medical data, or of course military data. Lots of other data doesn't fall under this category: most emails, data which is public anyway, and many more. Let's see what your best actions are!
@@ -256,6 +264,7 @@ One category that is not affected by these announcements is organisations with l
 - \[26\] European Alternatives: <https://european-alternatives.eu>
 - \[27\] Digitale Gesellschaft, "Position paper on digital sovereignty" (December 2025): <https://www.digitale-gesellschaft.ch/uploads/2025/12/DigiGes_Positionspapier_Digitale_Souveraenitaet_English.pdf>
 - \[28\] Digital Rights Community, "What is autonomous infrastructure?": <https://www.digitalrights.community/blog/what-is-autonomous-infrastructure>
+- \[29\] Kaiyi Zhang, "Elliptic Curve Discrete Logarithms in L[1/2] Time" (preprint, 16 December 2026, primarily AI-generated, not reviewed): <https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026>
 
 ## How the charts were calculated
 
@@ -305,6 +314,22 @@ The best known classical attack on an elliptic curve with an n-bit group is Poll
 | P-256, rumoured ∛n                       | 2<sup>85</sup>  | 300,000 years | 2059       |
 | P-256, Pollard rho √n (= P-384 rumoured) | 2<sup>128</sup> | 3·10<sup>18</sup> years | 2145       |
 | P-384, Pollard rho √n                    | 2<sup>192</sup> | 5·10<sup>37</sup> years | 2273       |
+
+### Elliptic curves: the L[1/2] preprint
+
+The addendum figure adds the bound claimed in the preprint [\[29\]](https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026) for a curve over a field with $q$ elements, with the o(1) term ignored:
+
+$$
+L_q[1/2, \sqrt{12}] = \exp\left( \sqrt{12} \sqrt{\ln q \cdot \ln \ln q} \right)
+$$
+
+The preprint counts single steps of a Turing machine, and its bound hides large factors. The figure counts every step as one curve operation on the same GPUs as above, which is very generous to the attacker. The bound crosses Pollard rho at about 388 bits, which is why the two P-384 lines nearly coincide.
+
+| Curve | Pollard rho √n | Rumoured ∛n   | Preprint L[1/2, √12] | Best start (rho / ∛n / preprint) |
+|-------|----------------|---------------|----------------------|----------------------------------|
+| P-256 | 2<sup>128</sup>          | 2<sup>85</sup>          | 2<sup>151</sup>                | 2145 / 2059 / 2192               |
+| P-384 | 2<sup>192</sup>          | 2<sup>128</sup>         | 2<sup>193</sup>                | 2273 / 2145 / 2275               |
+| P-521 | 2<sup>260</sup>          | 2<sup>174</sup>         | 2<sup>230</sup>                | 2410 / 2237 / 2350               |
 
 ### Caveat: two different cost units
 
