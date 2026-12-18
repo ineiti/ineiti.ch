@@ -234,6 +234,13 @@ Also, the published and the rumoured attacks still put the breaking point of asy
 
 One category that is not affected by these announcements is organisations with long-term sensitive data: medical, election, military. These organisations should move to post-quantum cryptography as soon as possible: not because of these new attacks, but because of the possibility of quantum computers.
 
+## Discussion and Comments
+
+To discuss or leave comments, use Mastodon to answer to the following
+toot, and it will appear here:
+
+{{< mastodon "https://social.epfl.ch/@ligasser/117806370954665841" >}}
+
 ## Links
 
 - \[1\] SMBC, "The Talk": <https://www.smbc-comics.com/comic/the-talk-3>
